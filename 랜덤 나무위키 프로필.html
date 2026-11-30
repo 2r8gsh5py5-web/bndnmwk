@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>랜덤 나무위키 프로필</title>
+<style>
+:root{--bg:#f4f6fb;--text:#1d2433;--accent:#4a6cf7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151f;--text:#eef1f8;--accent:#7a93ff}}
+:root[data-theme="dark"]{--bg:#12151f;--text:#eef1f8;--accent:#7a93ff}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div id="msg">나무위키로 이동 중…</div>
+<a id="go" href="#" style="display:none">자동으로 안 넘어가면 여기를 눌러주세요</a>
+<script>
+const links=[
+"https://namu.wiki/w/%EC%84%B1%ED%98%B8(BOYNEXTDOOR)",
+"https://namu.wiki/w/%EB%A6%AC%EC%9A%B0(BOYNEXTDOOR)",
+"https://namu.wiki/w/%EB%AA%85%EC%9E%AC%ED%98%84",
+"https://namu.wiki/w/%ED%83%9C%EC%82%B0(BOYNEXTDOOR)",
+"https://namu.wiki/w/%EC%9D%B4%ED%95%9C(BOYNEXTDOOR)",
+"https://namu.wiki/w/%EC%9A%B4%ED%95%99"
+];
+const url=links[Math.floor(Math.random()*links.length)];
+const a=document.getElementById("go");
+a.href=url;a.target="_top";
+try{window.top.location.replace(url)}catch(e){try{location.replace(url)}catch(e2){}}
+setTimeout(()=>{a.style.display="block"},1200);
+</script>
+</body>
+</html>
